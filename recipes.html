@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwuEats - Browse Recipes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="home-header">
+        <div class="brand">SwuEats</div>
+        <nav class="home-nav-links">
+            <a href="home.html">Home</a>
+            <a href="recipes.html" class="active">Recipes</a>
+        </nav>
+    </header>
+
+    <!-- Recipes Browser View -->
+    <main class="view-section" id="view-recipes">
+        <div class="nav-page-wrapper">
+            <!-- Header Section -->
+            <div class="nav-header-section">
+                <h2>Browse All Recipes</h2>
+                <p>Find your next favorite Filipino dish from our comprehensive collection of authentic recipes.</p>
+            </div>
+
+            <!-- Content Flex Container -->
+            <div class="nav-content-flex">
+                <!-- Sidebar -->
+                <aside class="nav-sidebar">
+                    <h3>Categories</h3>
+                    <ul id="category-filter-list">
+                        <li data-category="All Recipes" class="active" onclick="filterCategory('All Recipes', this)">🍽️ All Recipes</li>
+                        <li data-category="Lunch" onclick="filterCategory('Lunch', this)">🍛 Lunch</li>
+                        <li data-category="Dinner" onclick="filterCategory('Dinner', this)">🍲 Dinner</li>
+                        <li data-category="Appetizers" onclick="filterCategory('Appetizers', this)">🥟 Appetizers</li>
+                        <li data-category="Desserts" onclick="filterCategory('Desserts', this)">🍰 Desserts</li>
+                        <li data-category="Breakfast" onclick="filterCategory('Breakfast', this)">🥞 Breakfast</li>
+                        <li data-category="Beverages" onclick="filterCategory('Beverages', this)">🥤 Beverages</li>
+                    </ul>
+                </aside>
+
+                <!-- Main Area -->
+                <div class="nav-main-area">
+                    <!-- Controls -->
+                    <div class="recipes-header-controls">
+                        <div class="recipe-count">Showing 30 recipes</div>
+                        <div class="recipe-controls">
+                            <input type="text" id="recipe-search" placeholder="Search recipes..." oninput="searchRecipes()">
+                            <div class="sort-container">
+                                <label class="sort-label">Sort by</label>
+                                <select id="sort-select" onchange="onSortChange()">
+                                    <option value="recommended">Recommended</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                    <option value="difficulty-asc">Difficulty: Easy First</option>
+                                    <option value="difficulty-desc">Difficulty: Hard First</option>
+                                    <option value="az">Name: A to Z</option>
+                                    <option value="za">Name: Z to A</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipes Grid -->
+                    <div id="recipes-grid-container" class="popular-grid">
+                        <!-- Recipes will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Handle category from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+        if (category) {
+            filterCategory(category);
+        }
+    </script>
+</body>
+</html>

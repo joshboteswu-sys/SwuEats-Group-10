@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwuEats - Recipe Details</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="home-header">
+        <div class="brand">SwuEats</div>
+        <nav class="home-nav-links">
+            <a href="home.html">Home</a>
+            <a href="recipes.html">Recipes</a>
+        </nav>
+    </header>
+
+    <!-- Recipe Detail View -->
+    <main class="view-section" id="view-detail">
+        <div class="detail-container" id="detail-container">
+            <!-- Recipe details will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Get recipe ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const recipeId = urlParams.get('id');
+        if (recipeId) {
+            renderRecipeDetail(recipeId);
+        }
+    </script>
+</body>
+</html>
